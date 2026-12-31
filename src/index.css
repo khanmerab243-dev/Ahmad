@@ -1,0 +1,329 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --color-royal-black: #0b0103;
+  --color-royal-wine: #1b0207;
+  --color-royal-burgundy: #3b0510;
+  --color-royal-crimson: #690b1d;
+  --color-royal-gold-light: #f6dc8c;
+  --color-royal-gold: #d8af52;
+  --color-royal-gold-dark: #9c7121;
+  --color-royal-ivory: #f9efe0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0b0103;
+    color: #f9efe0;
+    font-family: var(--font-serif);
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background: radial-gradient(ellipse at 50% 0%, #3a0610 0%, #190206 42%, #0b0103 100%);
+    min-height: 100vh;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #f6dc8c;
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-serif);
+}
+
+/* Metallic gold text treatment */
+.text-royal-gold {
+  background: linear-gradient(
+    180deg,
+    #fff4c7 0%,
+    #f6dc8c 22%,
+    #d8af52 52%,
+    #a87b28 78%,
+    #f2d178 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-royal-gold-shimmer {
+  background: linear-gradient(
+    110deg,
+    #b6872d 0%,
+    #e5bf62 25%,
+    #fff7d1 46%,
+    #f6dc8c 54%,
+    #c6963a 74%,
+    #a27524 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 7s ease-in-out infinite;
+}
+
+/* Ornate metallic gold border ring */
+.gold-frame-surface {
+  background: linear-gradient(
+    140deg,
+    #fff2be 0%,
+    #d8af52 24%,
+    #8d6219 50%,
+    #f0cf79 75%,
+    #9b6e1d 100%
+  );
+}
+
+.gold-button {
+  background: linear-gradient(135deg, #f8e29b 0%, #d8af52 48%, #b38228 100%);
+  color: #210308;
+  box-shadow:
+    0 0 28px rgba(216, 175, 82, 0.35),
+    0 10px 28px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 250, 224, 0.7);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 0 42px rgba(246, 220, 140, 0.55),
+    0 14px 36px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 250, 224, 0.85);
+}
+
+.gold-button:active {
+  transform: translateY(0px) scale(0.985);
+}
+
+/* Velvet radial surface */
+.velvet-panel {
+  background: radial-gradient(circle at 50% 0%, rgba(120, 15, 34, 0.55) 0%, rgba(36, 4, 10, 0.92) 70%);
+}
+
+/* Braided rope gold circular border */
+.braided-gold-ring {
+  background: repeating-conic-gradient(
+      from 0deg,
+      #f8e29b 0deg 8deg,
+      #9c701e 8deg 14deg,
+      #e6c267 14deg 22deg,
+      #7c5514 22deg 28deg
+    );
+  box-shadow:
+    0 0 38px rgba(216, 175, 82, 0.35),
+    0 18px 46px rgba(0, 0, 0, 0.7),
+    inset 0 0 18px rgba(0, 0, 0, 0.55);
+}
+
+/* 3D utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Keyframes */
+@keyframes goldShimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes candleFlame {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1) rotate(-1.5deg);
+    filter: brightness(1);
+  }
+  25% {
+    transform: scaleY(1.12) scaleX(0.92) rotate(2deg);
+    filter: brightness(1.12);
+  }
+  50% {
+    transform: scaleY(0.95) scaleX(1.06) rotate(-2deg);
+    filter: brightness(0.96);
+  }
+  75% {
+    transform: scaleY(1.08) scaleX(0.95) rotate(1.5deg);
+    filter: brightness(1.15);
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0.75;
+    transform: translateY(0px) translateX(0px) scale(0.7);
+  }
+  50% {
+    opacity: 0.45;
+    transform: translateY(-28px) translateX(6px) scale(1.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) translateX(-8px) scale(2.1);
+  }
+}
+
+@keyframes lightRaySweep {
+  0% {
+    opacity: 0.3;
+    transform: translateY(10px) scale(0.95);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translateY(0px) scale(1.04);
+  }
+  100% {
+    opacity: 0.3;
+    transform: translateY(10px) scale(0.95);
+  }
+}
+
+@keyframes fadeRiseIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+.animate-float-slow {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 4.5s ease-in-out infinite;
+}
+
+.animate-flame {
+  transform-origin: bottom center;
+  animation: candleFlame 0.65s ease-in-out infinite;
+}
+
+.animate-smoke {
+  animation: smokeRise 2.2s ease-out forwards;
+}
+
+.animate-rays {
+  animation: lightRaySweep 3.8s ease-in-out infinite;
+}
+
+.animate-fade-rise {
+  animation: fadeRiseIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes prayerFloatUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 18px) scale(0.72);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -26px) scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(-50%, -74px) scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -118px) scale(0.96);
+  }
+}
+
+.animate-prayer-float {
+  animation: prayerFloatUp 3.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom royal gold volume slider */
+.royal-volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b38228 0%, #f6dc8c 100%);
+  outline: none;
+  opacity: 0.92;
+}
+
+.royal-volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #fff5cc 0%, #d8af52 65%, #9a6e1d 100%);
+  border: 1.5px solid #2a040c;
+  box-shadow: 0 0 10px rgba(246, 220, 140, 0.55);
+  cursor: pointer;
+}
+
+.royal-volume-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #fff5cc 0%, #d8af52 65%, #9a6e1d 100%);
+  border: 1.5px solid #2a040c;
+  box-shadow: 0 0 10px rgba(246, 220, 140, 0.55);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .text-royal-gold-shimmer,
+  .animate-float-slow,
+  .animate-glow-pulse,
+  .animate-flame,
+  .animate-rays {
+    animation: none;
+  }
+}
